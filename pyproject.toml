@@ -1,0 +1,25 @@
+[project]
+name = "airbnb-pricing-rl"
+version = "0.1.0"
+description = "Reinforcement learning dynamic pricing agent created to maximize Airbnb revenue."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=18.0",
+    "scipy>=1.14",
+    "scikit-learn>=1.5",
+    "torch>=2.5",
+    "streamlit>=1.40",
+    "plotly>=5.24",
+    "matplotlib>=3.9",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
