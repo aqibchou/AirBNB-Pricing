@@ -1,0 +1,337 @@
+{
+  "showcase_listings_evaluated": 42,
+  "n_calendar_years_per_listing": 2,
+  "seed": 2026,
+  "invariant_checks": {
+    "price_monotonicity": true,
+    "season_ordering_summer_gt_fall_gt_winter": true,
+    "weekend_lift": true,
+    "stress_regime_ordering": true,
+    "tabular_state_bounds_valid": true,
+    "dqn_state_encoding_valid": true
+  },
+  "price_response_curves": {
+    "summer_weekend_tight": [
+      {
+        "multiplier": 0.7,
+        "mean_booking_prob": 0.18035,
+        "mean_expected_daily_rev_cad": 35.81
+      },
+      {
+        "multiplier": 0.8,
+        "mean_booking_prob": 0.15292,
+        "mean_expected_daily_rev_cad": 34.57
+      },
+      {
+        "multiplier": 0.9,
+        "mean_booking_prob": 0.1291,
+        "mean_expected_daily_rev_cad": 32.72
+      },
+      {
+        "multiplier": 1.0,
+        "mean_booking_prob": 0.10859,
+        "mean_expected_daily_rev_cad": 30.48
+      },
+      {
+        "multiplier": 1.15,
+        "mean_booking_prob": 0.08315,
+        "mean_expected_daily_rev_cad": 26.71
+      },
+      {
+        "multiplier": 1.3,
+        "mean_booking_prob": 0.06293,
+        "mean_expected_daily_rev_cad": 22.67
+      },
+      {
+        "multiplier": 1.5,
+        "mean_booking_prob": 0.04234,
+        "mean_expected_daily_rev_cad": 17.25
+      }
+    ],
+    "spring_weekday_balanced": [
+      {
+        "multiplier": 0.7,
+        "mean_booking_prob": 0.0813,
+        "mean_expected_daily_rev_cad": 15.17
+      },
+      {
+        "multiplier": 0.8,
+        "mean_booking_prob": 0.05889,
+        "mean_expected_daily_rev_cad": 12.42
+      },
+      {
+        "multiplier": 0.9,
+        "mean_booking_prob": 0.04244,
+        "mean_expected_daily_rev_cad": 9.96
+      },
+      {
+        "multiplier": 1.0,
+        "mean_booking_prob": 0.03041,
+        "mean_expected_daily_rev_cad": 7.84
+      },
+      {
+        "multiplier": 1.15,
+        "mean_booking_prob": 0.01823,
+        "mean_expected_daily_rev_cad": 5.29
+      },
+      {
+        "multiplier": 1.3,
+        "mean_booking_prob": 0.01071,
+        "mean_expected_daily_rev_cad": 3.41
+      },
+      {
+        "multiplier": 1.5,
+        "mean_booking_prob": 0.00513,
+        "mean_expected_daily_rev_cad": 1.81
+      }
+    ],
+    "winter_weekday_soft": [
+      {
+        "multiplier": 0.7,
+        "mean_booking_prob": 0.04124,
+        "mean_expected_daily_rev_cad": 7.33
+      },
+      {
+        "multiplier": 0.8,
+        "mean_booking_prob": 0.0268,
+        "mean_expected_daily_rev_cad": 5.36
+      },
+      {
+        "multiplier": 0.9,
+        "mean_booking_prob": 0.01735,
+        "mean_expected_daily_rev_cad": 3.84
+      },
+      {
+        "multiplier": 1.0,
+        "mean_booking_prob": 0.01118,
+        "mean_expected_daily_rev_cad": 2.71
+      },
+      {
+        "multiplier": 1.15,
+        "mean_booking_prob": 0.00576,
+        "mean_expected_daily_rev_cad": 1.56
+      },
+      {
+        "multiplier": 1.3,
+        "mean_booking_prob": 0.00296,
+        "mean_expected_daily_rev_cad": 0.89
+      },
+      {
+        "multiplier": 1.5,
+        "mean_booking_prob": 0.00129,
+        "mean_expected_daily_rev_cad": 0.47
+      }
+    ]
+  },
+  "static_1_00x_regime_summary": {
+    "base": {
+      "label": "Base Toronto Market",
+      "episodes_simulated": 30660,
+      "mean_annual_gross_rev_cad": 58956.21,
+      "overall_occupancy_rate": 0.5644,
+      "mean_revpar_cad": 161.52,
+      "nightly_rev_std_cad": 179.37,
+      "nightly_rev_sharpe": 0.9005,
+      "avg_booking_lead_days": 18.21,
+      "by_season": {
+        "winter": {
+          "booking_rate": 0.2274,
+          "mean_revpar_cad": 56.21
+        },
+        "spring": {
+          "booking_rate": 0.5521,
+          "mean_revpar_cad": 153.67
+        },
+        "summer": {
+          "booking_rate": 0.8755,
+          "mean_revpar_cad": 264.48
+        },
+        "fall": {
+          "booking_rate": 0.5958,
+          "mean_revpar_cad": 169.53
+        }
+      },
+      "by_day_type": {
+        "weekday_sun_thu": {
+          "booking_rate": 0.5062,
+          "mean_revpar_cad": 142.84
+        },
+        "weekend_fri_sat": {
+          "booking_rate": 0.7105,
+          "mean_revpar_cad": 208.42
+        }
+      },
+      "by_price_tier": {
+        "budget": {
+          "booking_rate": 0.7092,
+          "mean_revpar_cad": 127.69
+        },
+        "midrange": {
+          "booking_rate": 0.5148,
+          "mean_revpar_cad": 142.12
+        },
+        "premium": {
+          "booking_rate": 0.4455,
+          "mean_revpar_cad": 228.07
+        }
+      }
+    },
+    "price_sensitive": {
+      "label": "High Price Sensitivity (1.4x Elasticity)",
+      "episodes_simulated": 30660,
+      "mean_annual_gross_rev_cad": 55595.29,
+      "overall_occupancy_rate": 0.5485,
+      "mean_revpar_cad": 152.32,
+      "nightly_rev_std_cad": 172.08,
+      "nightly_rev_sharpe": 0.8851,
+      "avg_booking_lead_days": 19.12,
+      "by_season": {
+        "winter": {
+          "booking_rate": 0.2139,
+          "mean_revpar_cad": 50.83
+        },
+        "spring": {
+          "booking_rate": 0.5282,
+          "mean_revpar_cad": 140.77
+        },
+        "summer": {
+          "booking_rate": 0.8703,
+          "mean_revpar_cad": 260.85
+        },
+        "fall": {
+          "booking_rate": 0.5744,
+          "mean_revpar_cad": 154.63
+        }
+      },
+      "by_day_type": {
+        "weekday_sun_thu": {
+          "booking_rate": 0.4832,
+          "mean_revpar_cad": 131.27
+        },
+        "weekend_fri_sat": {
+          "booking_rate": 0.7123,
+          "mean_revpar_cad": 205.12
+        }
+      },
+      "by_price_tier": {
+        "budget": {
+          "booking_rate": 0.7269,
+          "mean_revpar_cad": 130.69
+        },
+        "midrange": {
+          "booking_rate": 0.4895,
+          "mean_revpar_cad": 135.45
+        },
+        "premium": {
+          "booking_rate": 0.3991,
+          "mean_revpar_cad": 200.43
+        }
+      }
+    },
+    "demand_slump": {
+      "label": "Demand Slump / Soft Market",
+      "episodes_simulated": 30660,
+      "mean_annual_gross_rev_cad": 41748.39,
+      "overall_occupancy_rate": 0.4142,
+      "mean_revpar_cad": 114.38,
+      "nightly_rev_std_cad": 162.89,
+      "nightly_rev_sharpe": 0.7022,
+      "avg_booking_lead_days": 17.54,
+      "by_season": {
+        "winter": {
+          "booking_rate": 0.1283,
+          "mean_revpar_cad": 31.04
+        },
+        "spring": {
+          "booking_rate": 0.3701,
+          "mean_revpar_cad": 97.01
+        },
+        "summer": {
+          "booking_rate": 0.7431,
+          "mean_revpar_cad": 217.85
+        },
+        "fall": {
+          "booking_rate": 0.4088,
+          "mean_revpar_cad": 109.75
+        }
+      },
+      "by_day_type": {
+        "weekday_sun_thu": {
+          "booking_rate": 0.3527,
+          "mean_revpar_cad": 95.54
+        },
+        "weekend_fri_sat": {
+          "booking_rate": 0.5685,
+          "mean_revpar_cad": 161.66
+        }
+      },
+      "by_price_tier": {
+        "budget": {
+          "booking_rate": 0.5632,
+          "mean_revpar_cad": 101.38
+        },
+        "midrange": {
+          "booking_rate": 0.3635,
+          "mean_revpar_cad": 100.68
+        },
+        "premium": {
+          "booking_rate": 0.2912,
+          "mean_revpar_cad": 147.75
+        }
+      }
+    },
+    "volatile_market": {
+      "label": "Volatile Competitors & Event Surges",
+      "episodes_simulated": 30660,
+      "mean_annual_gross_rev_cad": 61507.22,
+      "overall_occupancy_rate": 0.5873,
+      "mean_revpar_cad": 168.51,
+      "nightly_rev_std_cad": 180.07,
+      "nightly_rev_sharpe": 0.9358,
+      "avg_booking_lead_days": 18.69,
+      "by_season": {
+        "winter": {
+          "booking_rate": 0.2456,
+          "mean_revpar_cad": 61.32
+        },
+        "spring": {
+          "booking_rate": 0.5822,
+          "mean_revpar_cad": 162.94
+        },
+        "summer": {
+          "booking_rate": 0.8922,
+          "mean_revpar_cad": 269.79
+        },
+        "fall": {
+          "booking_rate": 0.6223,
+          "mean_revpar_cad": 177.76
+        }
+      },
+      "by_day_type": {
+        "weekday_sun_thu": {
+          "booking_rate": 0.5297,
+          "mean_revpar_cad": 150.12
+        },
+        "weekend_fri_sat": {
+          "booking_rate": 0.732,
+          "mean_revpar_cad": 214.66
+        }
+      },
+      "by_price_tier": {
+        "budget": {
+          "booking_rate": 0.7279,
+          "mean_revpar_cad": 130.84
+        },
+        "midrange": {
+          "booking_rate": 0.5401,
+          "mean_revpar_cad": 149.15
+        },
+        "premium": {
+          "booking_rate": 0.4708,
+          "mean_revpar_cad": 239.8
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 46.2
+}
