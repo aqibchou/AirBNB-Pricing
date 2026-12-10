@@ -6,10 +6,6 @@ __pycache__/
 *.pyo
 .pytest_cache/
 
-# Raw Inside Airbnb dumps (reproducible via scripts/prepare_data.py)
-data/raw/*.csv
-data/raw/*.csv.gz
-
 # OS & editor files
 .DS_Store
 .vscode/

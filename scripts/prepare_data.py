@@ -16,9 +16,16 @@ def main() -> None:
     parser.add_argument("--raw-dir", type=Path, default=Path("data/raw"))
     parser.add_argument("--processed-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--force-download", action="store_true")
+    parser.add_argument(
+        "--download-only",
+        action="store_true",
+        help="Only download raw files without running preprocessing.",
+    )
     args = parser.parse_args()
 
     download_snapshot(args.raw_dir, force=args.force_download)
+    if args.download_only:
+        return
     preprocess_toronto_data(
         raw_dir=args.raw_dir,
         processed_dir=args.processed_dir,
