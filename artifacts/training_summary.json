@@ -1,0 +1,397 @@
+{
+  "train_listing_count": 7526,
+  "val_listing_count": 200,
+  "showcase_listing_count": 42,
+  "selected_risk_aversion_lambda": 0.25,
+  "lambda_sweep": [
+    {
+      "lambda": 0.0,
+      "source": "full_revmax",
+      "mean_norm_revenue": 0.6419,
+      "std_norm_revenue": 0.4561,
+      "var_norm_revenue": 0.2081,
+      "episode_rev_sharpe": 1.4073,
+      "mean_nightly_revpar_cad": 172.75,
+      "occupancy_rate": 0.7129,
+      "avg_booked_multiplier": 0.9004,
+      "avg_days_before_checkin_booked": 16.36
+    },
+    {
+      "lambda": 0.25,
+      "rev_retention_vs_revmax": 0.976,
+      "variance_reduction_vs_revmax": 0.1043,
+      "mean_norm_revenue": 0.6265,
+      "std_norm_revenue": 0.4317,
+      "var_norm_revenue": 0.1864,
+      "episode_rev_sharpe": 1.4513,
+      "mean_nightly_revpar_cad": 169.58,
+      "occupancy_rate": 0.7254,
+      "avg_booked_multiplier": 0.8637,
+      "avg_days_before_checkin_booked": 17.2
+    },
+    {
+      "lambda": 0.45,
+      "rev_retention_vs_revmax": 0.952,
+      "variance_reduction_vs_revmax": -0.0351,
+      "mean_norm_revenue": 0.6111,
+      "std_norm_revenue": 0.4641,
+      "var_norm_revenue": 0.2154,
+      "episode_rev_sharpe": 1.3167,
+      "mean_nightly_revpar_cad": 165.22,
+      "occupancy_rate": 0.6804,
+      "avg_booked_multiplier": 0.8982,
+      "avg_days_before_checkin_booked": 17.0
+    },
+    {
+      "lambda": 0.7,
+      "rev_retention_vs_revmax": 0.974,
+      "variance_reduction_vs_revmax": -0.0163,
+      "mean_norm_revenue": 0.6252,
+      "std_norm_revenue": 0.4599,
+      "var_norm_revenue": 0.2115,
+      "episode_rev_sharpe": 1.3595,
+      "mean_nightly_revpar_cad": 169.7,
+      "occupancy_rate": 0.6946,
+      "avg_booked_multiplier": 0.9001,
+      "avg_days_before_checkin_booked": 17.0
+    },
+    {
+      "lambda": 1.0,
+      "rev_retention_vs_revmax": 0.9346,
+      "variance_reduction_vs_revmax": 0.012,
+      "mean_norm_revenue": 0.5999,
+      "std_norm_revenue": 0.4535,
+      "var_norm_revenue": 0.2056,
+      "episode_rev_sharpe": 1.323,
+      "mean_nightly_revpar_cad": 160.56,
+      "occupancy_rate": 0.6642,
+      "avg_booked_multiplier": 0.9033,
+      "avg_days_before_checkin_booked": 17.31
+    }
+  ],
+  "tabular_q_history": [
+    {
+      "episode": 20000,
+      "epsilon": 0.84,
+      "visited_states_pct": 0.5458,
+      "mean_q_max": 0.8873,
+      "mean_norm_revenue": 0.5255,
+      "booking_rate": 0.524
+    },
+    {
+      "episode": 40000,
+      "epsilon": 0.68,
+      "visited_states_pct": 0.5714,
+      "mean_q_max": 0.8663,
+      "mean_norm_revenue": 0.5234,
+      "booking_rate": 0.51
+    },
+    {
+      "episode": 60000,
+      "epsilon": 0.52,
+      "visited_states_pct": 0.5906,
+      "mean_q_max": 0.8096,
+      "mean_norm_revenue": 0.5408,
+      "booking_rate": 0.532
+    },
+    {
+      "episode": 80000,
+      "epsilon": 0.36,
+      "visited_states_pct": 0.6057,
+      "mean_q_max": 0.7398,
+      "mean_norm_revenue": 0.5363,
+      "booking_rate": 0.535
+    },
+    {
+      "episode": 100000,
+      "epsilon": 0.2,
+      "visited_states_pct": 0.6167,
+      "mean_q_max": 0.6734,
+      "mean_norm_revenue": 0.5618,
+      "booking_rate": 0.571
+    },
+    {
+      "episode": 120000,
+      "epsilon": 0.04,
+      "visited_states_pct": 0.6219,
+      "mean_q_max": 0.5984,
+      "mean_norm_revenue": 0.5646,
+      "booking_rate": 0.598
+    },
+    {
+      "episode": 140000,
+      "epsilon": 0.04,
+      "visited_states_pct": 0.625,
+      "mean_q_max": 0.5517,
+      "mean_norm_revenue": 0.5741,
+      "booking_rate": 0.608
+    },
+    {
+      "episode": 160000,
+      "epsilon": 0.04,
+      "visited_states_pct": 0.6281,
+      "mean_q_max": 0.5345,
+      "mean_norm_revenue": 0.5788,
+      "booking_rate": 0.646
+    }
+  ],
+  "double_dqn_revmax_history": [
+    {
+      "episode": 4000,
+      "total_steps": 81801,
+      "epsilon": 0.8334,
+      "lr": 0.001164,
+      "huber_loss": 0.00472,
+      "risk_aversion_lambda": 0.0,
+      "mean_norm_revenue": 0.5548,
+      "std_norm_revenue": 0.5342,
+      "episode_sharpe": 1.0386,
+      "booking_rate": 0.545
+    },
+    {
+      "episode": 8000,
+      "total_steps": 162432,
+      "epsilon": 0.6667,
+      "lr": 0.001053,
+      "huber_loss": 0.00491,
+      "risk_aversion_lambda": 0.0,
+      "mean_norm_revenue": 0.6116,
+      "std_norm_revenue": 0.4847,
+      "episode_sharpe": 1.2617,
+      "booking_rate": 0.6492
+    },
+    {
+      "episode": 12000,
+      "total_steps": 241821,
+      "epsilon": 0.5,
+      "lr": 0.000885,
+      "huber_loss": 0.00493,
+      "risk_aversion_lambda": 0.0,
+      "mean_norm_revenue": 0.5671,
+      "std_norm_revenue": 0.5339,
+      "episode_sharpe": 1.0622,
+      "booking_rate": 0.56
+    },
+    {
+      "episode": 16000,
+      "total_steps": 321713,
+      "epsilon": 0.3334,
+      "lr": 0.000685,
+      "huber_loss": 0.00475,
+      "risk_aversion_lambda": 0.0,
+      "mean_norm_revenue": 0.6328,
+      "std_norm_revenue": 0.4932,
+      "episode_sharpe": 1.2831,
+      "booking_rate": 0.6717
+    },
+    {
+      "episode": 20000,
+      "total_steps": 401590,
+      "epsilon": 0.1667,
+      "lr": 0.000483,
+      "huber_loss": 0.00482,
+      "risk_aversion_lambda": 0.0,
+      "mean_norm_revenue": 0.632,
+      "std_norm_revenue": 0.4898,
+      "episode_sharpe": 1.2903,
+      "booking_rate": 0.68
+    },
+    {
+      "episode": 24000,
+      "total_steps": 481027,
+      "epsilon": 0.04,
+      "lr": 0.000311,
+      "huber_loss": 0.00473,
+      "risk_aversion_lambda": 0.0,
+      "mean_norm_revenue": 0.6224,
+      "std_norm_revenue": 0.5062,
+      "episode_sharpe": 1.2296,
+      "booking_rate": 0.6417
+    },
+    {
+      "episode": 28000,
+      "total_steps": 559875,
+      "epsilon": 0.04,
+      "lr": 0.000194,
+      "huber_loss": 0.00497,
+      "risk_aversion_lambda": 0.0,
+      "mean_norm_revenue": 0.6024,
+      "std_norm_revenue": 0.4962,
+      "episode_sharpe": 1.2139,
+      "booking_rate": 0.6367
+    },
+    {
+      "episode": 32000,
+      "total_steps": 637566,
+      "epsilon": 0.04,
+      "lr": 0.00015,
+      "huber_loss": 0.00495,
+      "risk_aversion_lambda": 0.0,
+      "mean_norm_revenue": 0.6392,
+      "std_norm_revenue": 0.4847,
+      "episode_sharpe": 1.3188,
+      "booking_rate": 0.6875
+    }
+  ],
+  "double_dqn_risk_averse_history": [
+    {
+      "episode": 4000,
+      "total_steps": 79256,
+      "epsilon": 0.8334,
+      "lr": 0.001164,
+      "huber_loss": 0.00468,
+      "risk_aversion_lambda": 0.25,
+      "mean_norm_revenue": 0.6094,
+      "std_norm_revenue": 0.497,
+      "episode_sharpe": 1.226,
+      "booking_rate": 0.6267
+    },
+    {
+      "episode": 8000,
+      "total_steps": 159573,
+      "epsilon": 0.6667,
+      "lr": 0.001053,
+      "huber_loss": 0.0047,
+      "risk_aversion_lambda": 0.25,
+      "mean_norm_revenue": 0.6151,
+      "std_norm_revenue": 0.4902,
+      "episode_sharpe": 1.2548,
+      "booking_rate": 0.645
+    },
+    {
+      "episode": 12000,
+      "total_steps": 239744,
+      "epsilon": 0.5,
+      "lr": 0.000885,
+      "huber_loss": 0.00482,
+      "risk_aversion_lambda": 0.25,
+      "mean_norm_revenue": 0.64,
+      "std_norm_revenue": 0.4688,
+      "episode_sharpe": 1.3652,
+      "booking_rate": 0.7075
+    },
+    {
+      "episode": 16000,
+      "total_steps": 318701,
+      "epsilon": 0.3334,
+      "lr": 0.000685,
+      "huber_loss": 0.00457,
+      "risk_aversion_lambda": 0.25,
+      "mean_norm_revenue": 0.643,
+      "std_norm_revenue": 0.4524,
+      "episode_sharpe": 1.4214,
+      "booking_rate": 0.7208
+    },
+    {
+      "episode": 20000,
+      "total_steps": 398084,
+      "epsilon": 0.1667,
+      "lr": 0.000484,
+      "huber_loss": 0.00462,
+      "risk_aversion_lambda": 0.25,
+      "mean_norm_revenue": 0.5958,
+      "std_norm_revenue": 0.5032,
+      "episode_sharpe": 1.1841,
+      "booking_rate": 0.6217
+    },
+    {
+      "episode": 24000,
+      "total_steps": 477032,
+      "epsilon": 0.04,
+      "lr": 0.000311,
+      "huber_loss": 0.00482,
+      "risk_aversion_lambda": 0.25,
+      "mean_norm_revenue": 0.6333,
+      "std_norm_revenue": 0.494,
+      "episode_sharpe": 1.2819,
+      "booking_rate": 0.6683
+    },
+    {
+      "episode": 28000,
+      "total_steps": 555535,
+      "epsilon": 0.04,
+      "lr": 0.000194,
+      "huber_loss": 0.00489,
+      "risk_aversion_lambda": 0.25,
+      "mean_norm_revenue": 0.6388,
+      "std_norm_revenue": 0.4623,
+      "episode_sharpe": 1.3818,
+      "booking_rate": 0.7092
+    },
+    {
+      "episode": 32000,
+      "total_steps": 633896,
+      "epsilon": 0.04,
+      "lr": 0.00015,
+      "huber_loss": 0.00488,
+      "risk_aversion_lambda": 0.25,
+      "mean_norm_revenue": 0.652,
+      "std_norm_revenue": 0.4643,
+      "episode_sharpe": 1.4043,
+      "booking_rate": 0.7242
+    }
+  ],
+  "val_comparison": {
+    "Static Baseline (1.00x)": {
+      "mean_norm_revenue": 0.5471,
+      "std_norm_revenue": 0.4978,
+      "var_norm_revenue": 0.2478,
+      "episode_rev_sharpe": 1.0991,
+      "mean_nightly_revpar_cad": 144.8,
+      "occupancy_rate": 0.5471,
+      "avg_booked_multiplier": 1.0,
+      "avg_days_before_checkin_booked": 18.0
+    },
+    "Seasonal + Weekend Heuristic": {
+      "mean_norm_revenue": 0.5908,
+      "std_norm_revenue": 0.4837,
+      "var_norm_revenue": 0.2339,
+      "episode_rev_sharpe": 1.2215,
+      "mean_nightly_revpar_cad": 157.18,
+      "occupancy_rate": 0.6088,
+      "avg_booked_multiplier": 0.9705,
+      "avg_days_before_checkin_booked": 17.27
+    },
+    "Tabular Q-Learning": {
+      "mean_norm_revenue": 0.5798,
+      "std_norm_revenue": 0.4372,
+      "var_norm_revenue": 0.1911,
+      "episode_rev_sharpe": 1.3262,
+      "mean_nightly_revpar_cad": 156.32,
+      "occupancy_rate": 0.6646,
+      "avg_booked_multiplier": 0.8724,
+      "avg_days_before_checkin_booked": 18.02
+    },
+    "Double DQN (Revenue-Max)": {
+      "mean_norm_revenue": 0.6419,
+      "std_norm_revenue": 0.4561,
+      "var_norm_revenue": 0.2081,
+      "episode_rev_sharpe": 1.4073,
+      "mean_nightly_revpar_cad": 172.75,
+      "occupancy_rate": 0.7129,
+      "avg_booked_multiplier": 0.9004,
+      "avg_days_before_checkin_booked": 16.36
+    },
+    "Double DQN (Risk-Averse \u03bb=0.25)": {
+      "mean_norm_revenue": 0.6396,
+      "std_norm_revenue": 0.4387,
+      "var_norm_revenue": 0.1925,
+      "episode_rev_sharpe": 1.4578,
+      "mean_nightly_revpar_cad": 173.57,
+      "occupancy_rate": 0.7338,
+      "avg_booked_multiplier": 0.8717,
+      "avg_days_before_checkin_booked": 17.16
+    },
+    "Clairvoyant DP Oracle": {
+      "mean_norm_revenue": 0.6739,
+      "std_norm_revenue": 0.447,
+      "var_norm_revenue": 0.1998,
+      "episode_rev_sharpe": 1.5078,
+      "mean_nightly_revpar_cad": 182.6,
+      "occupancy_rate": 0.7462,
+      "avg_booked_multiplier": 0.9031,
+      "avg_days_before_checkin_booked": 16.72
+    }
+  },
+  "elapsed_seconds": 750.5
+}
