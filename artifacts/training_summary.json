@@ -391,7 +391,99 @@
       "occupancy_rate": 0.7462,
       "avg_booked_multiplier": 0.9031,
       "avg_days_before_checkin_booked": 16.72
+    },
+    "Fuzzy Q-Learning (FQL)": {
+      "mean_norm_revenue": 0.5735,
+      "std_norm_revenue": 0.4567,
+      "var_norm_revenue": 0.2086,
+      "episode_rev_sharpe": 1.2557,
+      "mean_nightly_revpar_cad": 153.51,
+      "occupancy_rate": 0.6458,
+      "avg_booked_multiplier": 0.888,
+      "avg_days_before_checkin_booked": 18.36
     }
   },
-  "elapsed_seconds": 750.5
+  "elapsed_seconds": 750.5,
+  "fuzzy_q_history": [
+    {
+      "episode": 20000,
+      "epsilon": 0.872,
+      "visited_states_pct": 0.5745,
+      "mean_q_max": 5.4228,
+      "mean_norm_revenue": 0.5027,
+      "booking_rate": 0.527
+    },
+    {
+      "episode": 40000,
+      "epsilon": 0.744,
+      "visited_states_pct": 0.5979,
+      "mean_q_max": 5.8413,
+      "mean_norm_revenue": 0.4958,
+      "booking_rate": 0.521
+    },
+    {
+      "episode": 60000,
+      "epsilon": 0.616,
+      "visited_states_pct": 0.6094,
+      "mean_q_max": 4.7706,
+      "mean_norm_revenue": 0.5106,
+      "booking_rate": 0.549
+    },
+    {
+      "episode": 80000,
+      "epsilon": 0.488,
+      "visited_states_pct": 0.6224,
+      "mean_q_max": 3.5774,
+      "mean_norm_revenue": 0.506,
+      "booking_rate": 0.512
+    },
+    {
+      "episode": 100000,
+      "epsilon": 0.36,
+      "visited_states_pct": 0.6349,
+      "mean_q_max": 2.5752,
+      "mean_norm_revenue": 0.5343,
+      "booking_rate": 0.574
+    },
+    {
+      "episode": 120000,
+      "epsilon": 0.232,
+      "visited_states_pct": 0.6417,
+      "mean_q_max": 1.9381,
+      "mean_norm_revenue": 0.5571,
+      "booking_rate": 0.575
+    },
+    {
+      "episode": 140000,
+      "epsilon": 0.104,
+      "visited_states_pct": 0.6453,
+      "mean_q_max": 1.5291,
+      "mean_norm_revenue": 0.5696,
+      "booking_rate": 0.599
+    },
+    {
+      "episode": 160000,
+      "epsilon": 0.04,
+      "visited_states_pct": 0.6479,
+      "mean_q_max": 1.24,
+      "mean_norm_revenue": 0.5845,
+      "booking_rate": 0.619
+    },
+    {
+      "episode": 180000,
+      "epsilon": 0.04,
+      "visited_states_pct": 0.6505,
+      "mean_q_max": 1.0945,
+      "mean_norm_revenue": 0.5823,
+      "booking_rate": 0.638
+    },
+    {
+      "episode": 200000,
+      "epsilon": 0.04,
+      "visited_states_pct": 0.6542,
+      "mean_q_max": 1.0077,
+      "mean_norm_revenue": 0.578,
+      "booking_rate": 0.638
+    }
+  ]
 }

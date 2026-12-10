@@ -24,7 +24,7 @@ from src.agents.baselines import (
     StaticBaselinePolicy,
 )
 from src.agents.double_dqn import DoubleDQNAgent, DoubleDQNConfig
-from src.agents.tabular_q import TabularQConfig, TabularQLearningAgent
+from src.agents.tabular_q import FuzzyQLearningAgent, TabularQConfig, TabularQLearningAgent
 from src.env.demand_model import DEMAND_REGIMES, ListingProfile
 from src.env.pricing_env import ANNUAL_CALENDAR_SPECS, AirbnbPricingEnv, sample_market_path
 
@@ -137,8 +137,8 @@ def main() -> None:
             )
         val_paths.append(ep_list)
 
-    # 1. Train Crisp Tabular Q-Learning
-    print("\n=== 1/4 Training Crisp Tabular Q-Learning ===")
+    # 1a. Train Crisp Tabular Q-Learning
+    print("\n=== 1/5 Training Crisp Tabular Q-Learning ===")
     tab_agent = TabularQLearningAgent()
     tab_hist = tab_agent.train(
         train_profiles,
@@ -147,8 +147,18 @@ def main() -> None:
     )
     tab_agent.save(args.artifacts_dir / "tabular_q.npz")
 
+    # 1b. Train Fuzzy Q-Learning (FQL) with 5-set Ruspini lead-time memberships
+    print("\n=== 2/5 Training Fuzzy Q-Learning (FQL) ===")
+    fuzzy_agent = FuzzyQLearningAgent()
+    fuzzy_hist = fuzzy_agent.train(
+        train_profiles,
+        val_profiles,
+        config=TabularQConfig(episodes=args.tabular_episodes + 40_000, eval_every=20_000, seed=args.seed),
+    )
+    fuzzy_agent.save(args.artifacts_dir / "fuzzy_q.npz")
+
     # 2. Train Risk-Neutral Double DQN (lambda = 0.0)
-    print("\n=== 2/4 Training Double DQN (Revenue-Max, lambda=0.0) ===")
+    print("\n=== 3/5 Training Double DQN (Revenue-Max, lambda=0.0) ===")
     dqn_rev = DoubleDQNAgent(hidden_dim=128, risk_aversion_lambda=0.0, seed=args.seed)
     dqn_rev_hist = dqn_rev.train(
         train_profiles,
@@ -163,7 +173,7 @@ def main() -> None:
     dqn_rev.save(args.artifacts_dir / "double_dqn_revmax.pt")
 
     # 3. Lambda Hyperparameter Sweep on Validation Split
-    print("\n=== 3/4 Mean-Variance Lambda Sensitivity Sweep ===")
+    print("\n=== 4/5 Mean-Variance Lambda Sensitivity Sweep ===")
     candidate_lambdas = [0.25, 0.45, 0.70, 1.00]
     revmax_val = evaluate_policy_on_paths(dqn_rev, val_profiles, val_paths)
     sweep_results: List[Dict[str, Any]] = [
@@ -212,7 +222,7 @@ def main() -> None:
     print(f"--> Selected optimal risk-aversion coefficient: lambda* = {best_lambda:.2f}")
 
     # 4. Train Full Mean-Variance Risk-Averse Double DQN at lambda*
-    print(f"\n=== 4/4 Training Double DQN (Risk-Averse, lambda={best_lambda:.2f}) ===")
+    print(f"\n=== 5/5 Training Double DQN (Risk-Averse, lambda={best_lambda:.2f}) ===")
     dqn_risk = DoubleDQNAgent(
         hidden_dim=128,
         risk_aversion_lambda=best_lambda,
@@ -237,6 +247,7 @@ def main() -> None:
         StaticBaselinePolicy(),
         SeasonalHeuristicPolicy(),
         tab_agent,
+        fuzzy_agent,
         dqn_rev,
         dqn_risk,
         ClairvoyantDPOracle(regime=DEMAND_REGIMES["base"]),
@@ -259,6 +270,7 @@ def main() -> None:
         "selected_risk_aversion_lambda": best_lambda,
         "lambda_sweep": sweep_results,
         "tabular_q_history": tab_hist,
+        "fuzzy_q_history": fuzzy_hist,
         "double_dqn_revmax_history": dqn_rev_hist,
         "double_dqn_risk_averse_history": dqn_risk_hist,
         "val_comparison": val_comparison,
