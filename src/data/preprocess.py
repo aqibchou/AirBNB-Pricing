@@ -15,6 +15,8 @@ from typing import Any, Dict, Tuple
 import numpy as np
 import pandas as pd
 
+from src.data.rent_model import estimate_dynamic_long_term_rents
+
 
 MONTH_TO_SEASON = {
     12: "winter",
@@ -32,6 +34,7 @@ MONTH_TO_SEASON = {
 }
 
 SEASON_ORDER = ("winter", "spring", "summer", "fall")
+DEFAULT_DISTRICT_RENT_REF = Path("data/reference/toronto_district_rents_2026.json")
 
 
 @dataclass(frozen=True)
@@ -241,6 +244,7 @@ def preprocess_toronto_data(
         "bathrooms",
         "bedrooms",
         "beds",
+        "amenities",
         "price",
         "minimum_nights",
         "number_of_reviews",
@@ -394,6 +398,13 @@ def preprocess_toronto_data(
         labels=["budget", "midrange", "premium"],
     ).astype(str)
 
+    # Dynamic two-stage long-term rent estimation (TRREB/Rentals.ca/CMHC districts + Hedonic ML)
+    df, rent_summary = estimate_dynamic_long_term_rents(
+        raw_df=raw,
+        target_df=df,
+        district_ref_path=DEFAULT_DISTRICT_RENT_REF,
+    )
+
     review_signals = compute_review_seasonality(
         reviews_path=reviews_path,
         active_listings=df,
@@ -406,6 +417,7 @@ def preprocess_toronto_data(
         .agg(
             listing_count=("listing_id", "count"),
             median_price=("base_price", "median"),
+            median_est_monthly_rent=("estimated_monthly_rent", "median"),
             mean_tightness_90d=("unavail_rate_90", "mean"),
             mean_est_occ_rate=("estimated_occ_rate", "mean"),
         )
@@ -417,6 +429,7 @@ def preprocess_toronto_data(
         "listing_id",
         "name",
         "neighbourhood_cleansed",
+        "rental_district",
         "latitude",
         "longitude",
         "property_type",
@@ -435,6 +448,19 @@ def preprocess_toronto_data(
         "peer_count",
         "peer_fallback_used",
         "price_tier",
+        "district_benchmark_rent",
+        "hedonic_property_factor",
+        "spatial_rent_index",
+        "estimated_monthly_rent",
+        "monthly_base_ops_cost",
+        "monthly_base_utilities_cost",
+        "monthly_ops_cost",
+        "monthly_fixed_cost",
+        "has_parking",
+        "has_in_unit_laundry",
+        "has_gym_or_pool",
+        "has_balcony_patio",
+        "is_basement_suite",
         "number_of_reviews",
         "reviews_per_month",
         "review_scores_rating",
@@ -510,6 +536,7 @@ def preprocess_toronto_data(
             float((clean_df["peer_fallback_used"] == 0).mean()), 4
         ),
         "showcase_listing_count": int(len(showcase_df)),
+        "rent_interpolation": rent_summary,
         "calendar_signals": cal_signals,
         "review_seasonality": review_signals,
     }

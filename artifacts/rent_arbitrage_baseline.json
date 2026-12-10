@@ -1,0 +1,192 @@
+{
+  "rent_model_summary": {
+    "method": "Two-Stage Dynamic Rent Model (TRREB/Rentals.ca/CMHC District Benchmarks + HistGradientBoosting Hedonic Model)",
+    "long_term_training_samples": 8487,
+    "hedonic_cv_r2_mean": 0.6831,
+    "hedonic_cv_r2_std": 0.0141,
+    "hedonic_cv_log_mae": 0.2636,
+    "num_districts": 10,
+    "estimated_monthly_rent_median": 2466.41,
+    "estimated_monthly_rent_mean": 2527.57,
+    "estimated_monthly_rent_q25": 1461.75,
+    "estimated_monthly_rent_q75": 3320.4,
+    "hedonic_factor_q10": 0.824,
+    "hedonic_factor_q90": 1.341
+  },
+  "district_summary": [
+    {
+      "rental_district": "C01_WATERFRONT_DOWNTOWN",
+      "listing_count": 2169,
+      "median_str_nightly": 363.58,
+      "median_est_monthly_rent": 2791.07,
+      "median_hedonic_factor": 1.0
+    },
+    {
+      "rental_district": "W01_WEST_END",
+      "listing_count": 858,
+      "median_str_nightly": 267.0,
+      "median_est_monthly_rent": 2370.58,
+      "median_hedonic_factor": 1.05
+    },
+    {
+      "rental_district": "C08_CHURCH_YONGE_MOSS_PARK",
+      "listing_count": 780,
+      "median_str_nightly": 323.24,
+      "median_est_monthly_rent": 2923.44,
+      "median_hedonic_factor": 1.08
+    },
+    {
+      "rental_district": "NORTH_YORK",
+      "listing_count": 754,
+      "median_str_nightly": 164.48,
+      "median_est_monthly_rent": 1463.66,
+      "median_hedonic_factor": 1.05
+    },
+    {
+      "rental_district": "E01_EAST_END",
+      "listing_count": 711,
+      "median_str_nightly": 243.95,
+      "median_est_monthly_rent": 2436.49,
+      "median_hedonic_factor": 1.04
+    },
+    {
+      "rental_district": "EAST_YORK_YORK_DOVERCOURT",
+      "listing_count": 628,
+      "median_str_nightly": 203.54,
+      "median_est_monthly_rent": 2060.18,
+      "median_hedonic_factor": 1.04
+    },
+    {
+      "rental_district": "C02_ANNEX_YORKVILLE",
+      "listing_count": 588,
+      "median_str_nightly": 336.25,
+      "median_est_monthly_rent": 2622.4,
+      "median_hedonic_factor": 1.06
+    },
+    {
+      "rental_district": "SCARBOROUGH",
+      "listing_count": 571,
+      "median_str_nightly": 160.5,
+      "median_est_monthly_rent": 1332.32,
+      "median_hedonic_factor": 1.05
+    },
+    {
+      "rental_district": "ETOBICOKE",
+      "listing_count": 462,
+      "median_str_nightly": 216.0,
+      "median_est_monthly_rent": 1771.51,
+      "median_hedonic_factor": 1.03
+    },
+    {
+      "rental_district": "MIDTOWN_YONGE_EGLINTON",
+      "listing_count": 247,
+      "median_str_nightly": 270.0,
+      "median_est_monthly_rent": 2336.85,
+      "median_hedonic_factor": 1.06
+    }
+  ],
+  "static_arbitrage_baseline": {
+    "evaluated_listings": 42,
+    "n_years_per_listing": 4,
+    "mean_annual_gross_revenue": 58656.52,
+    "mean_annual_lease_rent": 29144.3,
+    "mean_annual_net_profit": 9284.09,
+    "mean_occupancy_rate": 0.5631,
+    "mean_annualized_profit_sharpe": 1.2886,
+    "profitable_listings_count": 36,
+    "unprofitable_listings_count": 6,
+    "lowest_profit_listings": [
+      {
+        "listing_id": 1003898442459366627,
+        "name": "Private Suite on Quiet Street near Downtown",
+        "neighbourhood": "South Riverdale",
+        "rental_district": "E01_EAST_END",
+        "room_type": "Entire home/apt",
+        "base_price": 169.0,
+        "estimated_monthly_rent": 2656.61,
+        "annual_lease_rent": 31879.32,
+        "annual_utilities_ops": 5528.7,
+        "annual_gross_revenue": 50235.25,
+        "annual_net_profit": -4814.56,
+        "occupancy_rate": 0.8144,
+        "annualized_profit_sharpe": -2.1281
+      },
+      {
+        "listing_id": 1705990781472959234,
+        "name": "Modern Retreat in the Heart of Toronto",
+        "neighbourhood": "Bay Street Corridor",
+        "rental_district": "C08_CHURCH_YONGE_MOSS_PARK",
+        "room_type": "Entire home/apt",
+        "base_price": 320.0,
+        "estimated_monthly_rent": 3735.86,
+        "annual_lease_rent": 44830.32,
+        "annual_utilities_ops": 5838.6,
+        "annual_gross_revenue": 63360.0,
+        "annual_net_profit": -3544.92,
+        "occupancy_rate": 0.5425,
+        "annualized_profit_sharpe": -0.5881
+      },
+      {
+        "listing_id": 1097872365847008426,
+        "name": "Spacious Private Room, Heritage Coliving Home/1B",
+        "neighbourhood": "Annex",
+        "rental_district": "C02_ANNEX_YORKVILLE",
+        "room_type": "Private room",
+        "base_price": 123.0,
+        "estimated_monthly_rent": 1683.58,
+        "annual_lease_rent": 20202.96,
+        "annual_utilities_ops": 1902.9,
+        "annual_gross_revenue": 33794.25,
+        "annual_net_profit": -2722.25,
+        "occupancy_rate": 0.7527,
+        "annualized_profit_sharpe": -1.6347
+      },
+      {
+        "listing_id": 1709059210320281218,
+        "name": "Private Entire Unit Near Downtown & Beaches",
+        "neighbourhood": "South Riverdale",
+        "rental_district": "E01_EAST_END",
+        "room_type": "Entire home/apt",
+        "base_price": 172.0,
+        "estimated_monthly_rent": 2354.46,
+        "annual_lease_rent": 28253.52,
+        "annual_utilities_ops": 4728.9,
+        "annual_gross_revenue": 47558.0,
+        "annual_net_profit": -1959.12,
+        "occupancy_rate": 0.7575,
+        "annualized_profit_sharpe": -0.7556
+      },
+      {
+        "listing_id": 1709830071148877764,
+        "name": "Ossington Style- Cute and comfortable",
+        "neighbourhood": "Dovercourt-Wallace Emerson-Junction",
+        "rental_district": "EAST_YORK_YORK_DOVERCOURT",
+        "room_type": "Entire home/apt",
+        "base_price": 165.0,
+        "estimated_monthly_rent": 2197.25,
+        "annual_lease_rent": 26367.0,
+        "annual_utilities_ops": 4728.9,
+        "annual_gross_revenue": 45663.75,
+        "annual_net_profit": -1691.21,
+        "occupancy_rate": 0.7582,
+        "annualized_profit_sharpe": -0.7814
+      },
+      {
+        "listing_id": 597697761584892584,
+        "name": "Modern downtown room private bath step to CNtower",
+        "neighbourhood": "Waterfront Communities-The Island",
+        "rental_district": "C01_WATERFRONT_DOWNTOWN",
+        "room_type": "Private room",
+        "base_price": 256.5,
+        "estimated_monthly_rent": 1452.33,
+        "annual_lease_rent": 17427.96,
+        "annual_utilities_ops": 1902.9,
+        "annual_gross_revenue": 25970.62,
+        "annual_net_profit": -698.33,
+        "occupancy_rate": 0.2774,
+        "annualized_profit_sharpe": -0.1701
+      }
+    ]
+  },
+  "elapsed_seconds": 22.67
+}

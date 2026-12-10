@@ -62,6 +62,7 @@ class ListingProfile:
     listing_id: int
     name: str
     neighbourhood: str
+    rental_district: str
     room_type: str
     accommodates: int
     bedrooms: float
@@ -72,7 +73,21 @@ class ListingProfile:
     price_to_peer_ratio: float
     market_tightness_prior: float
     listing_appeal_score: float
+    district_benchmark_rent: float
+    hedonic_property_factor: float
+    estimated_monthly_rent: float
+    monthly_base_ops_cost: float
+    monthly_base_utilities_cost: float
+    monthly_ops_cost: float
+    monthly_fixed_cost: float
+    spatial_rent_index: float
     seasonal_indices: Dict[str, float]
+    seasonal_utilities_multiplier: Dict[int, float]
+    seasonal_lease_asking_index: Dict[int, float]
+    has_parking: int = 0
+    has_in_unit_laundry: int = 0
+    has_gym_or_pool: int = 0
+    is_basement_suite: int = 0
 
     @classmethod
     def from_row(
@@ -87,10 +102,20 @@ class ListingProfile:
         seasonal_indices = dict(
             neigh_map.get(neigh, rev_priors["seasonal_demand_index"])
         )
+        rent_info = market_priors.get("rent_interpolation", {})
+        util_curve = {
+            int(k): float(v)
+            for k, v in rent_info.get("seasonal_utilities_multiplier", {}).items()
+        }
+        lease_curve = {
+            int(k): float(v)
+            for k, v in rent_info.get("seasonal_lease_asking_index", {}).items()
+        }
         return cls(
             listing_id=int(row["listing_id"]),
             name=str(row["name"]),
             neighbourhood=neigh,
+            rental_district=str(row.get("rental_district", "C01_WATERFRONT_DOWNTOWN")),
             room_type=str(row["room_type"]),
             accommodates=int(row["accommodates"]),
             bedrooms=float(row["bedrooms"]),
@@ -101,8 +126,52 @@ class ListingProfile:
             price_to_peer_ratio=float(row["price_to_peer_ratio"]),
             market_tightness_prior=float(row["market_tightness_prior"]),
             listing_appeal_score=float(row["listing_appeal_score"]),
+            district_benchmark_rent=float(
+                row.get("district_benchmark_rent", row.get("estimated_monthly_rent", 2400.0))
+            ),
+            hedonic_property_factor=float(row.get("hedonic_property_factor", 1.0)),
+            estimated_monthly_rent=float(row.get("estimated_monthly_rent", 2400.0)),
+            monthly_base_ops_cost=float(
+                row.get("monthly_base_ops_cost", row.get("monthly_ops_cost", 300.0) * 0.6)
+            ),
+            monthly_base_utilities_cost=float(
+                row.get("monthly_base_utilities_cost", row.get("monthly_ops_cost", 300.0) * 0.4)
+            ),
+            monthly_ops_cost=float(row.get("monthly_ops_cost", 300.0)),
+            monthly_fixed_cost=float(row.get("monthly_fixed_cost", 2700.0)),
+            spatial_rent_index=float(row.get("spatial_rent_index", 1.0)),
             seasonal_indices=seasonal_indices,
+            seasonal_utilities_multiplier=util_curve,
+            seasonal_lease_asking_index=lease_curve,
+            has_parking=int(row.get("has_parking", 0)),
+            has_in_unit_laundry=int(row.get("has_in_unit_laundry", 0)),
+            has_gym_or_pool=int(row.get("has_gym_or_pool", 0)),
+            is_basement_suite=int(row.get("is_basement_suite", 0)),
         )
+
+
+@dataclass(frozen=True)
+class ArbitrageCostConfig:
+    """Transparent Toronto short-term rental arbitrage cost breakdown.
+
+    Monthly Net Profit =
+      Gross Revenue
+      - Airbnb Fee (airbnb_fee_rate * Gross Revenue)
+      - Cleaning & Turnover Fees (booked_nights / avg_stay_nights * cleaning_fee_per_stay)
+      - Dynamic Long-Term Lease Rent (TRREB/CMHC + Hedonic GBDT)
+      - Optional Monthly Utilities & Operations (hydro/heating/AC/Wi-Fi/insurance)
+    """
+
+    airbnb_fee_rate: float = 0.15
+    cleaning_fee_per_stay: float = 85.0
+    avg_stay_nights: float = 2.5
+    include_utilities_ops: bool = True
+    risk_free_annual_rate: float = 0.04
+    working_capital_months: float = 2.0
+
+    @property
+    def cleaning_cost_per_booked_night(self) -> float:
+        return self.cleaning_fee_per_stay / max(self.avg_stay_nights, 1.0)
 
 
 @dataclass(frozen=True)

@@ -46,6 +46,10 @@ def main() -> None:
             "room_type_counts": priors["room_type_counts"],
             "neighbourhood_peer_match_rate": priors["neighbourhood_peer_match_rate"],
             "showcase_listing_count": priors["showcase_listing_count"],
+            "rent_interpolation": {
+                k: v for k, v in priors["rent_interpolation"].items()
+                if k not in ("seasonal_lease_asking_index", "seasonal_utilities_multiplier")
+            },
             "calendar_signals": {
                 k: v for k, v in priors["calendar_signals"].items()
                 if k != "daily_tightness_0_30d"
